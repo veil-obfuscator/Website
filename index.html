@@ -1,5 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veil Obfuscator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080b18;
+    color: #eef0ff;
+    font-family: Inter, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Video Background */
+
+#backgroundVideo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 20, 0.78);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Animations */
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes headerEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes statusEnter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+
+header {
+    height: 72px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(37, 43, 70, .8);
+    background: rgba(11, 15, 32, 0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    animation: headerEnter .7s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #9caeff;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    color: #a1abc9;
+}
+
+.dot {
+    height: 7px;
+    width: 7px;
+    background: #9cafff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #829aff;
+}
+
+/* Main */
+
+main {
+    width: 90%;
+    max-width: 850px;
+    margin: 65px auto;
+}
+
+.hero {
+    margin-bottom: 35px;
+    animation: pageEnter .8s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+
+.hero h1 {
+    font-size: 38px;
+    letter-spacing: -1.8px;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #9cafff;
+}
+
+.hero p {
+    color: #a0a9c4;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Editor */
+
+.panel {
+    background: rgba(16, 21, 42, 0.88);
+    border: 1px solid #293352;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: pageEnter .8s cubic-bezier(.22, 1, .36, 1) .18s both;
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+}
+
+.panel:focus-within {
+    border-color: #566da8;
+    box-shadow: 0 8px 35px rgba(113, 137, 232, .12);
+}
+
+.panel-top {
+    height: 51px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    border-bottom: 1px solid #293352;
+    background: rgba(26, 33, 61, 0.55);
+}
+
+.panel-title {
+    font-size: 12px;
+    font-weight: 600;
+    transition: color .25s ease;
+}
+
+.tag {
+    font-size: 9px;
+    color: #b2c1ff;
+    background: #202c50;
+    border: 1px solid #354574;
+    padding: 5px 8px;
+    border-radius: 5px;
+    letter-spacing: .5px;
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        color .25s ease;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    height: 380px;
+    resize: none;
+    padding: 17px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #dce4ff;
+    font: 12px/1.8 'JetBrains Mono', monospace;
+    tab-size: 4;
+    transition: color .25s ease, opacity .25s ease;
+}
+
+textarea::placeholder {
+    color: #626d8e;
+    transition: color .25s ease;
+}
+
+textarea:focus::placeholder {
+    color: #8290b8;
+}
+
+textarea:read-only {
+    color: #aebfff;
+}
+
+.bottom-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    border-top: 1px solid #293352;
+    color: #7783a5;
+    font-size: 10px;
+}
+
+.bottom-info span {
+    transition: color .25s ease;
+}
+
+/* Buttons */
+
+.controls {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    animation: pageEnter .8s cubic-bezier(.22, 1, .36, 1) .28s both;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition:
+        transform .25s cubic-bezier(.22, 1, .36, 1),
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        opacity .25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.obfuscate {
+    flex: 1;
+    height: 48px;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #a6b9ff, #7189e8);
+    color: #0b1024;
+    font-size: 12px;
+    box-shadow: 0 4px 18px rgba(113, 137, 232, 0.18);
+}
+
+.obfuscate:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 25px rgba(113, 137, 232, 0.35);
+    filter: brightness(1.08);
+}
+
+.obfuscate:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+.obfuscate:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.action {
+    padding: 0 17px;
+    border-radius: 8px;
+    background: rgba(21, 28, 53, .9);
+    color: #aab6db;
+    border: 1px solid #303d61;
+    font-size: 11px;
+}
+
+.action:hover {
+    background: #202a4b;
+    color: #fff;
+    border-color: #526695;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .2);
+}
+
+.action:active {
+    transform: scale(.95);
+}
+
+/* Status */
+
+.status {
+    margin-top: 15px;
+    color: #a0aac8;
+    font-size: 11px;
+    min-height: 16px;
+    animation: statusEnter .6s ease .38s both;
+    transition: color .25s ease, opacity .25s ease;
+}
+
+.status.success {
+    color: #83dcb0;
+}
+
+.status.error {
+    color: #ff858d;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    font-size: 10px;
+    color: #929bb8;
+    animation: pageEnter .8s ease .4s both;
+    transition: color .25s ease;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Mobile */
+
+@media(max-width: 700px) {
+    header {
+        padding: 0 5%;
+    }
+
+    main {
+        margin: 42px auto;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    textarea {
+        height: 300px;
+    }
+
+    .controls {
+        flex-wrap: wrap;
+    }
+
+    .obfuscate {
+        flex-basis: 100%;
+    }
+
+    .action {
+        flex: 1;
+        height: 42px;
+        padding: 0 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
 <video id="backgroundVideo" autoplay muted loop playsinline>
     <source src="https://veil-obfuscator.pages.dev/background.mp4" type="video/mp4">
 </video>
 
 <div class="background-overlay"></div>
+
+<header>
+    <div class="logo">Veil<span>.</span></div>
+
+    <div class="header-right">
+        <div class="dot"></div>
+        API CONNECTED
+    </div>
+</header>
+
+<main>
+
+    <div class="hero">
+        <h1>Veil <span>Obfuscator</span></h1>
+        <p>
+            Transform your Roblox Lua scripts into obfuscated code.
+            Simple, fast, and powered by Veil API.
+        </p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-top">
+            <span class="panel-title" id="editorTitle">Source Code</span>
+            <span class="tag" id="editorTag">INPUT.LUA</span>
+        </div>
+
+        <textarea id="input" spellcheck="false"
+            placeholder="-- Paste your Roblox Lua script here..."></textarea>
+
+        <div class="bottom-info">
+            <span id="editorInfo">Lua Script</span>
+            <span id="inputCount">0 characters</span>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="obfuscate" id="obfuscateBtn" onclick="obfuscate()">
+            Obfuscate Script
+        </button>
+
+        <button class="action" onclick="copyOutput()">Copy</button>
+        <button class="action" onclick="downloadOutput()">Download</button>
+        <button class="action" onclick="clearAll()">Clear</button>
+    </div>
+
+    <div class="status" id="status">Ready to obfuscate.</div>
+
+</main>
+
+<footer>
+    VEIL OBFUSCATOR &copy; 2026
+</footer>
+
+<script>
+const API = "https://api.veilobfuscator.workers.dev/obfuscate";
+
+const input = document.getElementById("input");
+const status = document.getElementById("status");
+const button = document.getElementById("obfuscateBtn");
+
+let isObfuscated = false;
+
+input.addEventListener("input", () => {
+    document.getElementById("inputCount").textContent =
+        input.value.length + " characters";
+
+    if (isObfuscated) {
+        isObfuscated = false;
+        updateEditor(false);
+    }
+});
+
+function setStatus(message, type = "") {
+    status.textContent = message;
+    status.className = "status " + type;
+}
+
+function updateEditor(obfuscated) {
+    isObfuscated = obfuscated;
+
+    document.getElementById("editorTitle").textContent =
+        obfuscated ? "Obfuscated Code" : "Source Code";
+
+    document.getElementById("editorTag").textContent =
+        obfuscated ? "OUTPUT.LUA" : "INPUT.LUA";
+
+    document.getElementById("editorInfo").textContent =
+        obfuscated ? "Protected Output" : "Lua Script";
+
+    input.readOnly = obfuscated;
+}
+
+async function obfuscate() {
+    const script = input.value;
+
+    if (!script.trim()) {
+        setStatus("Please enter a Lua script.", "error");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Obfuscating...";
+
+    setStatus("Sending request to Veil API...");
+
+    try {
+        const response = await fetch(API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ script })
+        });
+
+        const text = await response.text();
+
+        if (!response.ok) {
+            throw new Error(text || `API Error: ${response.status}`);
+        }
+
+        let result = text;
+
+        try {
+            const data = JSON.parse(text);
+
+            if (typeof data === "string") {
+                result = data;
+            } else {
+                result = data.script ??
+                         data.obfuscated ??
+                         data.output ??
+                         data.result;
+            }
+        } catch {
+            // Response is plain text.
+        }
+
+        if (typeof result !== "string" || !result.length) {
+            throw new Error("Invalid or empty API response.");
+        }
+
+        input.value = result;
+
+        document.getElementById("inputCount").textContent =
+            result.length + " characters";
+
+        updateEditor(true);
+
+        setStatus("Script successfully obfuscated!", "success");
+
+    } catch (error) {
+        setStatus(error.message || "Something went wrong.", "error");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Obfuscate Script";
+    }
+}
+
+async function copyOutput() {
+    if (!input.value) {
+        setStatus("Nothing to copy.", "error");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(input.value);
+        setStatus("Copied to clipboard.", "success");
+    } catch (error) {
+        input.select();
+
+        const copied = document.execCommand("copy");
+
+        setStatus(
+            copied ? "Copied to clipboard." : "Unable to copy.",
+            copied ? "success" : "error"
+        );
+
+        input.setSelectionRange(input.value.length, input.value.length);
+    }
+}
+
+function downloadOutput() {
+    if (!input.value) {
+        setStatus("Nothing to download.", "error");
+        return;
+    }
+
+    const blob = new Blob([input.value], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = isObfuscated
+        ? "Veil-Obfuscated.lua"
+        : "Veil-Script.lua";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    setStatus("File downloaded.", "success");
+}
+
+function clearAll() {
+    input.value = "";
+
+    document.getElementById("inputCount").textContent =
+        "0 characters";
+
+    updateEditor(false);
+    setStatus("Ready to obfuscate.");
+}
+</script>
+
+</body>
+</html>
