@@ -348,6 +348,7 @@ function setStatus(message, type = "") {
     status.className = "status " + type;
 }
 
+
 async function obfuscate() {
     const script = input.value;
 
@@ -359,7 +360,7 @@ async function obfuscate() {
     button.disabled = true;
     button.textContent = "Obfuscating...";
     output.value = "";
-    document.getElementById("outputCount").textContent = "0 characters";
+
     setStatus("Sending request to Veil API...");
 
     try {
@@ -368,23 +369,31 @@ async function obfuscate() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                script: script
-            })
+            body: JSON.stringify({ script })
         });
 
-        const data = await response.json();
+        const text = await response.text();
 
         if (!response.ok) {
-            throw new Error(
-                data.error || data.message || `API Error: ${response.status}`
-            );
+            throw new Error(text || `API Error: ${response.status}`);
         }
 
-        // Supports either a plain string or common JSON response fields.
-        const result = typeof data === "string"
-            ? data
-            : data.script ?? data.obfuscated ?? data.output ?? data.result;
+        let result = text;
+
+        try {
+            const data = JSON.parse(text);
+
+            if (typeof data === "string") {
+                result = data;
+            } else {
+                result = data.script ??
+                         data.obfuscated ??
+                         data.output ??
+                         data.result;
+            }
+        } catch {
+            // Response is already plain text.
+        }
 
         if (typeof result !== "string" || !result.length) {
             throw new Error("Invalid or empty API response.");
@@ -405,6 +414,7 @@ async function obfuscate() {
         button.textContent = "Obfuscate Script";
     }
 }
+
 
 async function copyOutput() {
     if (!output.value) {
