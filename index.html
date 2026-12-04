@@ -285,6 +285,136 @@ button {
     color: #ff858d;
 }
 
+/* API Developer */
+
+.api-developer {
+    margin-top: 55px;
+    animation: pageEnter .8s cubic-bezier(.22, 1, .36, 1) .35s both;
+}
+
+.api-header {
+    margin-bottom: 20px;
+}
+
+.api-tag {
+    display: inline-block;
+    color: #b2c1ff;
+    background: rgba(32, 44, 80, 0.5);
+    border: 1px solid rgba(53, 69, 116, 0.5);
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 9px;
+    letter-spacing: .7px;
+    margin-bottom: 13px;
+}
+
+.api-header h2 {
+    font-size: 23px;
+    letter-spacing: -.7px;
+    margin-bottom: 8px;
+}
+
+.api-header h2 span {
+    color: #9cafff;
+}
+
+.api-header p {
+    color: #b0bad5;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.api-card {
+    background: rgba(16, 21, 42, 0.5);
+    border: 1px solid rgba(41, 51, 82, 0.5);
+    border-radius: 12px;
+    padding: 17px;
+    transition: border-color .3s ease, transform .3s ease;
+}
+
+.api-card:hover {
+    border-color: rgba(86, 109, 168, 0.6);
+}
+
+.api-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 13px;
+}
+
+.api-card-top span,
+.api-example > span,
+.api-details span {
+    color: #aeb9d7;
+    font-size: 9px;
+    letter-spacing: .6px;
+    font-weight: 600;
+}
+
+.api-card-top button {
+    padding: 6px 11px;
+    border-radius: 5px;
+    background: rgba(143, 166, 255, 0.5);
+    border: 1px solid rgba(180, 195, 255, 0.3);
+    color: #fff;
+    font-size: 10px;
+}
+
+.api-card-top button:hover {
+    background: rgba(143, 166, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+.api-card > code {
+    display: block;
+    padding: 13px;
+    border-radius: 7px;
+    background: rgba(5, 8, 20, 0.45);
+    border: 1px solid rgba(41, 51, 82, 0.4);
+    color: #c4d0ff;
+    font: 11px/1.7 'JetBrains Mono', monospace;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.api-details {
+    display: flex;
+    gap: 35px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.api-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.api-details strong {
+    color: #e0e6fa;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.api-example {
+    border-top: 1px solid rgba(41, 51, 82, 0.5);
+    padding-top: 17px;
+}
+
+.api-example pre {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 7px;
+    background: rgba(5, 8, 20, 0.45);
+    border: 1px solid rgba(41, 51, 82, 0.4);
+    color: #c4d0ff;
+    font: 11px/1.8 'JetBrains Mono', monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 /* Footer */
 
 footer {
@@ -337,6 +467,19 @@ footer {
         height: 42px;
         padding: 0 10px;
     }
+
+    .api-developer {
+        margin-top: 45px;
+    }
+
+    .api-header h2 {
+        font-size: 21px;
+    }
+
+    .api-details {
+        gap: 22px;
+        flex-wrap: wrap;
+    }
 }
 </style>
 </head>
@@ -385,6 +528,48 @@ footer {
     </div>
 
     <div class="status" id="status">Ready to obfuscate.</div>
+
+    <!-- API Developer -->
+
+    <section class="api-developer">
+
+        <div class="api-header">
+            <span class="api-tag">DEVELOPER API</span>
+            <h2>Build with <span>Veil API</span></h2>
+            <p>Integrate Veil Obfuscator into your own applications.</p>
+        </div>
+
+        <div class="api-card">
+
+            <div class="api-card-top">
+                <span>API ENDPOINT</span>
+                <button onclick="copyAPI()">Copy</button>
+            </div>
+
+            <code id="apiEndpoint">https://api.veilobfuscator.workers.dev/obfuscate</code>
+
+            <div class="api-details">
+                <div>
+                    <span>METHOD</span>
+                    <strong>POST</strong>
+                </div>
+
+                <div>
+                    <span>CONTENT TYPE</span>
+                    <strong>application/json</strong>
+                </div>
+            </div>
+
+            <div class="api-example">
+                <span>REQUEST BODY</span>
+                <pre>{
+  "script": "print('Hello World')"
+}</pre>
+            </div>
+
+        </div>
+
+    </section>
 
 </main>
 
@@ -554,6 +739,29 @@ function clearAll() {
 
     updateEditor(false);
     setStatus("Ready to obfuscate.");
+}
+
+async function copyAPI() {
+    const endpoint = document.getElementById("apiEndpoint").textContent;
+
+    try {
+        await navigator.clipboard.writeText(endpoint);
+
+        const copyButton = document.querySelector(".api-card-top button");
+        copyButton.textContent = "Copied!";
+
+        setTimeout(() => {
+            copyButton.textContent = "Copy";
+        }, 1800);
+
+    } catch (error) {
+        const copyButton = document.querySelector(".api-card-top button");
+        copyButton.textContent = "Failed";
+
+        setTimeout(() => {
+            copyButton.textContent = "Copy";
+        }, 1800);
+    }
 }
 </script>
 
