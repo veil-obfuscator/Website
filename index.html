@@ -15,8 +15,10 @@
 }
 
 body {
-    background: #09090d;
-    color: #f4f0ff;
+    background:
+        radial-gradient(ellipse at 50% -20%, #252d52 0%, transparent 55%),
+        #080b18;
+    color: #eef0ff;
     font-family: Inter, sans-serif;
     min-height: 100vh;
 }
@@ -27,8 +29,9 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #20202a;
-    background: #0c0c12;
+    border-bottom: 1px solid #252b46;
+    background: rgba(11, 15, 32, 0.85);
+    backdrop-filter: blur(15px);
 }
 
 .logo {
@@ -38,7 +41,7 @@ header {
 }
 
 .logo span {
-    color: #a477ff;
+    color: #9caeff;
 }
 
 .header-right {
@@ -46,20 +49,20 @@ header {
     align-items: center;
     gap: 9px;
     font-size: 11px;
-    color: #aaa4b9;
+    color: #a1abc9;
 }
 
 .dot {
     height: 7px;
     width: 7px;
-    background: #9c6aff;
+    background: #9cafff;
     border-radius: 50%;
-    box-shadow: 0 0 10px #9c6aff;
+    box-shadow: 0 0 12px #829aff;
 }
 
 main {
     width: 90%;
-    max-width: 1100px;
+    max-width: 850px;
     margin: 65px auto;
 }
 
@@ -74,26 +77,21 @@ main {
 }
 
 .hero h1 span {
-    color: #a477ff;
+    color: #9cafff;
 }
 
 .hero p {
-    color: #85818f;
+    color: #8993b2;
     font-size: 13px;
     line-height: 1.7;
 }
 
-.workspace {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 17px;
-}
-
 .panel {
-    background: #101017;
-    border: 1px solid #262431;
-    border-radius: 11px;
+    background: rgba(16, 21, 42, 0.88);
+    border: 1px solid #293352;
+    border-radius: 12px;
     overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
 .panel-top {
@@ -102,7 +100,8 @@ main {
     align-items: center;
     justify-content: space-between;
     padding: 0 15px;
-    border-bottom: 1px solid #262431;
+    border-bottom: 1px solid #293352;
+    background: rgba(26, 33, 61, 0.45);
 }
 
 .panel-title {
@@ -112,41 +111,42 @@ main {
 
 .tag {
     font-size: 9px;
-    color: #ad88ff;
-    background: #21182f;
+    color: #b2c1ff;
+    background: #202c50;
+    border: 1px solid #354574;
     padding: 5px 8px;
-    border-radius: 4px;
+    border-radius: 5px;
     letter-spacing: .5px;
 }
 
 textarea {
     display: block;
     width: 100%;
-    height: 330px;
-    resize: vertical;
+    height: 380px;
+    resize: none;
     padding: 17px;
     background: transparent;
     border: none;
     outline: none;
-    color: #d9d1eb;
+    color: #dce4ff;
     font: 12px/1.8 'JetBrains Mono', monospace;
     tab-size: 4;
 }
 
 textarea::placeholder {
-    color: #55515f;
+    color: #626d8e;
 }
 
 textarea:read-only {
-    color: #b99aff;
+    color: #aebfff;
 }
 
 .bottom-info {
     display: flex;
     justify-content: space-between;
     padding: 10px 15px;
-    border-top: 1px solid #262431;
-    color: #686473;
+    border-top: 1px solid #293352;
+    color: #7783a5;
     font-size: 10px;
 }
 
@@ -167,15 +167,17 @@ button {
 .obfuscate {
     flex: 1;
     height: 48px;
-    border-radius: 7px;
-    background: linear-gradient(110deg, #a477ff, #773ee7);
-    color: white;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #a6b9ff, #7189e8);
+    color: #0b1024;
     font-size: 12px;
+    box-shadow: 0 4px 18px rgba(113, 137, 232, 0.18);
 }
 
 .obfuscate:hover {
-    opacity: .88;
-    transform: translateY(-1px);
+    opacity: .9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(113, 137, 232, 0.3);
 }
 
 .obfuscate:disabled {
@@ -186,38 +188,39 @@ button {
 
 .action {
     padding: 0 17px;
-    border-radius: 7px;
-    background: #171620;
-    color: #aaa3b8;
-    border: 1px solid #302d3b;
+    border-radius: 8px;
+    background: #151c35;
+    color: #aab6db;
+    border: 1px solid #303d61;
     font-size: 11px;
 }
 
 .action:hover {
-    background: #242130;
-    color: white;
+    background: #202a4b;
+    color: #fff;
+    border-color: #526695;
 }
 
 .status {
     margin-top: 15px;
-    color: #777382;
+    color: #8490b2;
     font-size: 11px;
     min-height: 16px;
 }
 
 .status.success {
-    color: #70dba1;
+    color: #83dcb0;
 }
 
 .status.error {
-    color: #ff7373;
+    color: #ff858d;
 }
 
 footer {
     text-align: center;
     padding: 30px 10px;
     font-size: 10px;
-    color: #55515f;
+    color: #626d8e;
 }
 
 @media(max-width: 700px) {
@@ -233,12 +236,8 @@ footer {
         font-size: 31px;
     }
 
-    .workspace {
-        grid-template-columns: 1fr;
-    }
-
     textarea {
-        height: 240px;
+        height: 300px;
     }
 
     .controls {
@@ -252,6 +251,7 @@ footer {
     .action {
         flex: 1;
         height: 42px;
+        padding: 0 10px;
     }
 }
 </style>
@@ -278,38 +278,19 @@ footer {
         </p>
     </div>
 
-    <div class="workspace">
-
-        <div class="panel">
-            <div class="panel-top">
-                <span class="panel-title">Source Code</span>
-                <span class="tag">INPUT.LUA</span>
-            </div>
-
-            <textarea id="input" spellcheck="false"
-                placeholder="-- Paste your Roblox Lua script here..."></textarea>
-
-            <div class="bottom-info">
-                <span>Lua Script</span>
-                <span id="inputCount">0 characters</span>
-            </div>
+    <div class="panel">
+        <div class="panel-top">
+            <span class="panel-title" id="editorTitle">Source Code</span>
+            <span class="tag" id="editorTag">INPUT.LUA</span>
         </div>
 
-        <div class="panel">
-            <div class="panel-top">
-                <span class="panel-title">Obfuscated Code</span>
-                <span class="tag">OUTPUT.LUA</span>
-            </div>
+        <textarea id="input" spellcheck="false"
+            placeholder="-- Paste your Roblox Lua script here..."></textarea>
 
-            <textarea id="output" readonly spellcheck="false"
-                placeholder="Your obfuscated script will appear here..."></textarea>
-
-            <div class="bottom-info">
-                <span>Protected Output</span>
-                <span id="outputCount">0 characters</span>
-            </div>
+        <div class="bottom-info">
+            <span id="editorInfo">Lua Script</span>
+            <span id="inputCount">0 characters</span>
         </div>
-
     </div>
 
     <div class="controls">
@@ -317,7 +298,7 @@ footer {
             Obfuscate Script
         </button>
 
-        <button class="action" onclick="copyOutput()">Copy Output</button>
+        <button class="action" onclick="copyOutput()">Copy</button>
         <button class="action" onclick="downloadOutput()">Download</button>
         <button class="action" onclick="clearAll()">Clear</button>
     </div>
@@ -334,13 +315,19 @@ footer {
 const API = "https://api.veilobfuscator.workers.dev/obfuscate";
 
 const input = document.getElementById("input");
-const output = document.getElementById("output");
 const status = document.getElementById("status");
 const button = document.getElementById("obfuscateBtn");
+
+let isObfuscated = false;
 
 input.addEventListener("input", () => {
     document.getElementById("inputCount").textContent =
         input.value.length + " characters";
+
+    if (isObfuscated) {
+        isObfuscated = false;
+        updateEditor(false);
+    }
 });
 
 function setStatus(message, type = "") {
@@ -348,6 +335,20 @@ function setStatus(message, type = "") {
     status.className = "status " + type;
 }
 
+function updateEditor(obfuscated) {
+    isObfuscated = obfuscated;
+
+    document.getElementById("editorTitle").textContent =
+        obfuscated ? "Obfuscated Code" : "Source Code";
+
+    document.getElementById("editorTag").textContent =
+        obfuscated ? "OUTPUT.LUA" : "INPUT.LUA";
+
+    document.getElementById("editorInfo").textContent =
+        obfuscated ? "Protected Output" : "Lua Script";
+
+    input.readOnly = obfuscated;
+}
 
 async function obfuscate() {
     const script = input.value;
@@ -359,7 +360,6 @@ async function obfuscate() {
 
     button.disabled = true;
     button.textContent = "Obfuscating...";
-    output.value = "";
 
     setStatus("Sending request to Veil API...");
 
@@ -392,17 +392,19 @@ async function obfuscate() {
                          data.result;
             }
         } catch {
-            // Response is already plain text.
+            // Response is plain text.
         }
 
         if (typeof result !== "string" || !result.length) {
             throw new Error("Invalid or empty API response.");
         }
 
-        output.value = result;
+        input.value = result;
 
-        document.getElementById("outputCount").textContent =
+        document.getElementById("inputCount").textContent =
             result.length + " characters";
+
+        updateEditor(true);
 
         setStatus("Script successfully obfuscated!", "success");
 
@@ -415,34 +417,36 @@ async function obfuscate() {
     }
 }
 
-
 async function copyOutput() {
-    if (!output.value) {
+    if (!input.value) {
         setStatus("Nothing to copy.", "error");
         return;
     }
 
     try {
-        await navigator.clipboard.writeText(output.value);
-        setStatus("Output copied to clipboard.", "success");
+        await navigator.clipboard.writeText(input.value);
+        setStatus("Copied to clipboard.", "success");
     } catch (error) {
-        output.select();
+        input.select();
+
         const copied = document.execCommand("copy");
 
         setStatus(
-            copied ? "Output copied to clipboard." : "Unable to copy output.",
+            copied ? "Copied to clipboard." : "Unable to copy.",
             copied ? "success" : "error"
         );
+
+        input.setSelectionRange(input.value.length, input.value.length);
     }
 }
 
 function downloadOutput() {
-    if (!output.value) {
+    if (!input.value) {
         setStatus("Nothing to download.", "error");
         return;
     }
 
-    const blob = new Blob([output.value], {
+    const blob = new Blob([input.value], {
         type: "text/plain;charset=utf-8"
     });
 
@@ -450,7 +454,10 @@ function downloadOutput() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "Veil-Obfuscated.lua";
+    link.download = isObfuscated
+        ? "Veil-Obfuscated.lua"
+        : "Veil-Script.lua";
+
     link.click();
 
     URL.revokeObjectURL(url);
@@ -460,11 +467,11 @@ function downloadOutput() {
 
 function clearAll() {
     input.value = "";
-    output.value = "";
 
-    document.getElementById("inputCount").textContent = "0 characters";
-    document.getElementById("outputCount").textContent = "0 characters";
+    document.getElementById("inputCount").textContent =
+        "0 characters";
 
+    updateEditor(false);
     setStatus("Ready to obfuscate.");
 }
 </script>
