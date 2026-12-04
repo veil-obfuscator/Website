@@ -14,6 +14,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background:
         radial-gradient(ellipse at 50% -20%, #252d52 0%, transparent 55%),
@@ -21,6 +25,53 @@ body {
     color: #eef0ff;
     font-family: Inter, sans-serif;
     min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Animations */
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes headerEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes statusEnter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 4px 18px rgba(113, 137, 232, 0.18);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(113, 137, 232, 0.32);
+    }
 }
 
 header {
@@ -32,6 +83,7 @@ header {
     border-bottom: 1px solid #252b46;
     background: rgba(11, 15, 32, 0.85);
     backdrop-filter: blur(15px);
+    animation: headerEnter .7s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .logo {
@@ -68,6 +120,7 @@ main {
 
 .hero {
     margin-bottom: 35px;
+    animation: pageEnter .8s cubic-bezier(.22, 1, .36, 1) .08s both;
 }
 
 .hero h1 {
@@ -92,6 +145,16 @@ main {
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    animation: pageEnter .8s cubic-bezier(.22, 1, .36, 1) .18s both;
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+}
+
+.panel:focus-within {
+    border-color: #566da8;
+    box-shadow: 0 8px 35px rgba(113, 137, 232, .12);
 }
 
 .panel-top {
@@ -107,6 +170,7 @@ main {
 .panel-title {
     font-size: 12px;
     font-weight: 600;
+    transition: color .25s ease;
 }
 
 .tag {
@@ -117,6 +181,10 @@ main {
     padding: 5px 8px;
     border-radius: 5px;
     letter-spacing: .5px;
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        color .25s ease;
 }
 
 textarea {
@@ -131,10 +199,16 @@ textarea {
     color: #dce4ff;
     font: 12px/1.8 'JetBrains Mono', monospace;
     tab-size: 4;
+    transition: color .25s ease, opacity .25s ease;
 }
 
 textarea::placeholder {
     color: #626d8e;
+    transition: color .25s ease;
+}
+
+textarea:focus::placeholder {
+    color: #8290b8;
 }
 
 textarea:read-only {
@@ -150,18 +224,30 @@ textarea:read-only {
     font-size: 10px;
 }
 
+.bottom-info span {
+    transition: color .25s ease;
+}
+
 .controls {
     margin-top: 20px;
     display: flex;
     gap: 10px;
+    animation: pageEnter .8s cubic-bezier(.22, 1, .36, 1) .28s both;
 }
 
 button {
     font-family: inherit;
     border: none;
     cursor: pointer;
-    transition: .2s;
     font-weight: 600;
+    transition:
+        transform .25s cubic-bezier(.22, 1, .36, 1),
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        opacity .25s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .obfuscate {
@@ -174,10 +260,14 @@ button {
     box-shadow: 0 4px 18px rgba(113, 137, 232, 0.18);
 }
 
-.obfuscate:hover {
-    opacity: .9;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(113, 137, 232, 0.3);
+.obfuscate:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 25px rgba(113, 137, 232, 0.35);
+    filter: brightness(1.08);
+}
+
+.obfuscate:active:not(:disabled) {
+    transform: scale(.97);
 }
 
 .obfuscate:disabled {
@@ -199,6 +289,12 @@ button {
     background: #202a4b;
     color: #fff;
     border-color: #526695;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .2);
+}
+
+.action:active {
+    transform: scale(.95);
 }
 
 .status {
@@ -206,6 +302,8 @@ button {
     color: #8490b2;
     font-size: 11px;
     min-height: 16px;
+    animation: statusEnter .6s ease .38s both;
+    transition: color .25s ease, opacity .25s ease;
 }
 
 .status.success {
@@ -221,7 +319,24 @@ footer {
     padding: 30px 10px;
     font-size: 10px;
     color: #626d8e;
+    animation: pageEnter .8s ease .4s both;
+    transition: color .25s ease;
 }
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Mobile */
 
 @media(max-width: 700px) {
     header {
